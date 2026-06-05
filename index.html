@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Círculo de Liderança · Walking the Talk</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1e2d4a;--navy-light:#2c3f60;--gold:#c8973a;--gold-light:#f0c96a;
+  --warm:#faf8f4;--warm-mid:#f0ede6;--border:#ddd8ce;
+  --text:#1a1a1a;--muted:#6b6b6b;--light-text:#999;
+  --teal:#00b894;--coral:#e17055;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'IBM Plex Sans',sans-serif;background:var(--warm);color:var(--text);line-height:1.7}
+.site-header{background:var(--navy);color:#fff;padding:2.5rem 2rem 2rem}
+.site-header .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);font-weight:500;margin-bottom:.5rem}
+.site-header h1{font-family:'Playfair Display',serif;font-size:2rem;line-height:1.2;font-weight:700;margin-bottom:.4rem}
+.site-header .sub{font-size:13px;color:rgba(255,255,255,.55);font-weight:300}
+.header-meta{display:flex;gap:2rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1)}
+.stat-num{display:block;font-size:1.5rem;font-weight:600;color:var(--gold-light)}
+.stat-label{font-size:11px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em}
+.mod-nav{background:var(--navy-light);display:flex;overflow-x:auto;gap:0;border-bottom:1px solid rgba(255,255,255,.08);padding:0 1rem}
+.mod-nav button{background:none;border:none;color:rgba(255,255,255,.55);padding:.9rem 1.1rem;cursor:pointer;white-space:nowrap;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;letter-spacing:.04em;border-bottom:2px solid transparent;transition:all .2s}
+.mod-nav button:hover{color:rgba(255,255,255,.85)}
+.mod-nav button.active{color:#fff;border-bottom-color:var(--gold)}
+.main{max-width:900px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.module-panel{display:none}
+.module-panel.active{display:block}
+.mod-hero{background:var(--navy);color:#fff;border-radius:12px;padding:1.75rem 2rem;margin-bottom:2rem}
+.mod-num{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.5rem}
+.mod-hero h2{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;margin-bottom:.4rem}
+.hero-sub{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:1rem}
+.hero-tags{display:flex;flex-wrap:wrap;gap:6px}
+.hero-tag{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.75);font-size:11px;padding:3px 10px;border-radius:20px}
+.hero-info{display:flex;gap:1.5rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1)}
+.hero-info span{font-size:12px;color:rgba(255,255,255,.5)}
+.hero-info strong{color:rgba(255,255,255,.85)}
+.section{margin-bottom:2rem}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:1.5px solid var(--border)}
+.section-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.section-title{font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--navy)}
+.fac-block{margin-bottom:1.2rem}
+.fac-block h4{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:.4rem;display:flex;align-items:center;gap:6px}
+.time-badge{background:var(--warm-mid);border:1px solid var(--border);color:var(--muted);font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+.fac-block p,.fac-block li{font-size:13.5px;color:var(--text);line-height:1.65}
+.fac-block ul{padding-left:1.2rem}
+.fac-block li{margin-bottom:.3rem}
+.fac-tip{background:#fff7e6;border-left:3px solid var(--gold);padding:.7rem 1rem;border-radius:0 6px 6px 0;font-size:13px;color:#5a4010;margin:.6rem 0}
+.fac-alert{background:#fff0f0;border-left:3px solid #e74c3c;padding:.7rem 1rem;border-radius:0 6px 6px 0;font-size:13px;color:#6b1010;margin:.6rem 0}
+.fac-script{background:#f0f4ff;border:1px solid #c5d0f0;border-radius:8px;padding:1rem;font-size:13px;color:#1a2744;margin:.5rem 0;font-style:italic;line-height:1.6}
+.fac-script::before{content:'Script sugerido:';font-style:normal;font-weight:600;font-size:11px;display:block;text-transform:uppercase;letter-spacing:.07em;color:#5568a0;margin-bottom:.4rem}
+.slide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.slide-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:1.25rem}
+.slide-num{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--light-text);font-weight:600;margin-bottom:.5rem}
+.slide-card h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:.5rem;line-height:1.3}
+.slide-card p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.slide-card .slide-accent{width:30px;height:3px;border-radius:2px;margin-bottom:.7rem}
+.slide-card ul{padding-left:1rem;margin-top:.4rem}
+.slide-card ul li{font-size:12.5px;color:var(--muted);margin-bottom:.2rem}
+.slide-big-quote{background:var(--navy);color:#fff;border-radius:10px;padding:1.5rem;grid-column:1/-1}
+.slide-big-quote blockquote{font-family:'Playfair Display',serif;font-size:1.1rem;line-height:1.5;color:rgba(255,255,255,.9)}
+.slide-big-quote cite{display:block;margin-top:.7rem;font-size:11px;color:rgba(255,255,255,.45);font-style:normal;text-transform:uppercase;letter-spacing:.08em}
+.activity-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1rem}
+.activity-header{background:var(--warm-mid);padding:.8rem 1.2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.activity-name{font-size:13px;font-weight:600;color:var(--navy)}
+.activity-badge{font-size:10px;color:var(--muted);background:#fff;border:1px solid var(--border);border-radius:10px;padding:2px 8px}
+.activity-body{padding:1.2rem}
+.activity-body p{font-size:13px;color:var(--text);line-height:1.65;margin-bottom:.6rem}
+.activity-body p:last-child{margin-bottom:0}
+.case-box{background:#f7f5ff;border:1px solid #d5cff5;border-radius:8px;padding:1rem;margin:.7rem 0}
+.case-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#6c5ce7;margin-bottom:.4rem}
+.case-box p{font-size:13px;color:#2d2d5e;line-height:1.6}
+.debate-q{background:#f0f9ff;border:1px solid #bde0f5;border-radius:6px;padding:.7rem 1rem;margin-top:.6rem;font-size:13px;color:#0a4a70}
+.debate-q strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#2980b9;margin-bottom:.2rem}
+.worksheet{background:var(--warm-mid);border:1.5px dashed var(--border);border-radius:8px;padding:1rem;margin:.7rem 0}
+.ws-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem}
+.ws-field{border:none;border-bottom:1px solid var(--border);background:transparent;width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:.3rem 0;color:var(--text);margin-bottom:.5rem;outline:none}
+.ws-field::placeholder{color:var(--light-text)}
+.ws-area{width:100%;border:1px solid var(--border);background:#fff;border-radius:4px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:.5rem;color:var(--text);resize:none;outline:none;min-height:60px}
+.ws-area::placeholder{color:var(--light-text)}
+.situation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.75rem;margin:.7rem 0}
+.sit-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem}
+.sit-num{width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:.5rem}
+.sit-card p{font-size:12.5px;color:var(--text);line-height:1.55}
+.sit-mark{margin-top:.7rem;display:flex;gap:.5rem}
+.sit-mark button{flex:1;font-size:11px;font-family:'IBM Plex Sans',sans-serif;padding:4px 6px;border-radius:4px;cursor:pointer;border:1px solid var(--border);background:#fff;color:var(--muted);transition:all .15s;font-weight:500}
+.sit-mark button.above{background:#e8f8f0;border-color:#27ae60;color:#1a6b3a}
+.sit-mark button.below{background:#fdf0f0;border-color:#e74c3c;color:#7b1c1c}
+.commitment-area{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:580px){.commitment-area{grid-template-columns:1fr}}
+.commit-card{background:var(--navy);color:#fff;border-radius:12px;padding:1.5rem}
+.card-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.8rem}
+.commit-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:1rem;color:#fff}
+.commit-field{border:none;border-bottom:1px solid rgba(255,255,255,.2);background:transparent;width:100%;font-family:'IBM Plex Sans',sans-serif;font-size:13px;padding:.4rem 0;color:#fff;margin-bottom:.8rem;outline:none}
+.commit-field::placeholder{color:rgba(255,255,255,.3)}
+.commit-date{font-size:11px;color:rgba(255,255,255,.3);margin-top:.5rem}
+.rh-copy{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem}
+.rh-copy h3{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:.8rem}
+.rh-field-label{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--light-text);font-weight:600;margin-bottom:3px;margin-top:.7rem}
+.rh-line{border-bottom:1px solid var(--border);height:28px;margin-bottom:.2rem}
+.rh-copy .obs{font-size:11px;color:var(--muted);margin-top:1rem;padding-top:.7rem;border-top:1px solid var(--border);line-height:1.5}
+.section-divider{height:1px;background:var(--border);margin:1.5rem 0}
+.print-btn{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--navy);color:#fff;border:none;padding:.7rem 1.3rem;border-radius:8px;font-family:'IBM Plex Sans',sans-serif;font-size:13px;cursor:pointer;font-weight:500;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.print-btn:hover{background:var(--navy-light)}
+@media print{
+  .mod-nav,.print-btn{display:none}
+  .module-panel{display:block!important;page-break-after:always}
+  body{background:#fff}
+  .mod-hero{background:#1e2d4a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .commit-card{background:#1e2d4a!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">Círculo de Liderança · liveSEO · Walking the Talk</div>
+  <h1>Trilha de Cultura</h1>
+  <p class="sub">Materiais completos do facilitador · 6 módulos · 6 meses</p>
+  <div class="header-meta">
+    <div><span class="stat-num">6</span><span class="stat-label">Módulos</span></div>
+    <div><span class="stat-num">~2h</span><span class="stat-label">Por encontro</span></div>
+    <div><span class="stat-num">18</span><span class="stat-label">Atividades</span></div>
+    <div><span class="stat-num">12</span><span class="stat-label">Fichas de compromisso</span></div>
+  </div>
+</header>
+
+<nav class="mod-nav" id="nav">
+  <button class="active" onclick="showMod(0)">01 · Diagnóstico</button>
+  <button onclick="showMod(1)">02 · Vetor cultural</button>
+  <button onclick="showMod(2)">03 · SER→FAZER→TER</button>
+  <button onclick="showMod(3)">04 · Acima da linha</button>
+  <button onclick="showMod(4)">05 · Hierarquia de valores</button>
+  <button onclick="showMod(5)">06 · Plano de cultura</button>
+</nav>
+
+<div class="main">
+
+<!-- MÓDULO 1 -->
+<div class="module-panel active" id="mod-0">
+  <div class="mod-hero">
+    <div class="mod-num">Módulo 01 · Abertura da trilha</div>
+    <h2>A cultura que temos</h2>
+    <p class="hero-sub">Diagnóstico e fundamentos · Criar linguagem comum sobre o que é cultura</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Cultura = norma de comportamento</span>
+      <span class="hero-tag">3 canais de mensagem</span>
+      <span class="hero-tag">Diagnóstico sem julgamento</span>
+    </div>
+    <div class="hero-info">
+      <span><strong>Duração:</strong> 2h</span>
+      <span><strong>Formato:</strong> Exposição + dinâmica em grupos</span>
+      <span><strong>Pré-requisito:</strong> nenhum</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8f0ff">🗂</div><span class="section-title">Roteiro do facilitador</span></div>
+    <div class="fac-block">
+      <h4>Preparação (antes do encontro)</h4>
+      <ul>
+        <li>Imprima as fichas de dinâmica — 1 conjunto por trio</li>
+        <li>Prepare 3 flipcharts com os títulos: COMPORTAMENTOS / SÍMBOLOS / SISTEMAS</li>
+        <li>Opcional: acesse dados de clima ou avaliação recente para ter exemplos reais</li>
+      </ul>
+    </div>
+    <div class="fac-block">
+      <h4>Abertura <span class="time-badge">10 min</span></h4>
+      <p>Não comece explicando cultura. Comece com uma experiência vivida.</p>
+      <div class="fac-script">Feche os olhos por 30 segundos. Pense no seu primeiro mês na liveSEO. Antes de qualquer treinamento formal, você percebeu alguma coisa sobre "como as coisas funcionam aqui" — algo que ninguém te explicou, mas que você aprendeu observando. O que foi isso?</div>
+      <p>Ouça 3–4 pessoas. Agrupe as respostas no flipchart pelos 3 canais (sem nomear ainda). Diga: "vamos revisitar isso em breve."</p>
+      <div class="fac-tip">💡 Esse exercício de memória cria abertura emocional e já começa a mostrar que cultura é observada, não ensinada.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Mini-exposição: O que é cultura <span class="time-badge">20 min</span></h4>
+      <p>Use os slides desta seção. Pontos obrigatórios:</p>
+      <ul>
+        <li>Cultura é o conjunto de normas não escritas que dizem o que é aceitável. Não é o que está no manual — é o que as pessoas fazem quando ninguém está olhando.</li>
+        <li>Toda empresa já tem uma cultura. A pergunta não é "vamos ter cultura?" mas "vamos gerenciá-la conscientemente?"</li>
+        <li>Os 3 canais: Comportamentos, Símbolos, Sistemas. Volte ao flipchart e mostre que as respostas deles já se encaixam nesses canais.</li>
+        <li>Os 3 canais precisam estar alinhados. Quando um vai à frente, a cultura puxa tudo de volta ao equilíbrio.</li>
+      </ul>
+      <div class="fac-tip">💡 Exemplo: empresa declara "foco no cliente", mas o sistema de CRM é por produto, e o líder que mais sobe é o de maior volume. Os 3 canais dizem coisas diferentes.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Dinâmica dos 3 canais <span class="time-badge">40 min</span></h4>
+      <p>3 grupos, cada um analisa UM canal da liveSEO hoje:</p>
+      <ul>
+        <li>Grupo A — COMPORTAMENTOS: quais comportamentos de liderança são mais frequentes? Quais são tolerados? Quais são celebrados?</li>
+        <li>Grupo B — SÍMBOLOS: quais rituais, histórias e decisões comunicam o que é valorizado? Quem é promovido e por quê? O que acontece quando alguém erra?</li>
+        <li>Grupo C — SISTEMAS: quais processos e políticas estão alinhados com os valores declarados? Quais contradizem?</li>
+      </ul>
+      <p>20 min de análise, 5 min de apresentação por grupo.</p>
+      <div class="fac-alert">⚠️ Risco: pode virar sessão de reclamação. Intervenha: "Não estamos aqui para julgar — estamos aprendendo a ler a cultura que temos. O diagnóstico não é o problema; não saber o diagnóstico, sim."</div>
+    </div>
+    <div class="fac-block">
+      <h4>Plenária e síntese <span class="time-badge">20 min</span></h4>
+      <p>Após as apresentações, conduza com:</p>
+      <ul>
+        <li>"Onde os 3 canais estão alinhados — comunicando a mesma coisa?"</li>
+        <li>"Onde há ruído — um canal diz uma coisa, outro diz outra?"</li>
+        <li>"O que mais surpreendeu vocês nessa análise?"</li>
+      </ul>
+      <div class="fac-script">A cultura atual é resultado de milhares de decisões passadas. Não é culpa de ninguém. Mas a partir de agora, vocês têm o mapa.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Fechamento e compromisso <span class="time-badge">10 min</span></h4>
+      <div class="fac-script">Até o próximo Círculo, vocês têm um olhar novo. Observe uma situação — uma reunião, uma decisão, um ritual da sua área — e pergunte: qual mensagem cultural essa situação está enviando? Tragam para o próximo encontro.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff0e0">📊</div><span class="section-title">Conteúdo da mini-exposição</span></div>
+    <div class="slide-grid">
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--navy)"></div>
+        <div class="slide-num">Conceito central</div>
+        <h3>O que é cultura, afinal?</h3>
+        <p>Cultura é o conjunto de <strong>normas não escritas de comportamento</strong> que dizem o que é aceitável aqui. Não é o que está no manual. É o que as pessoas fazem quando ninguém está olhando.</p>
+        <ul><li>Toda empresa tem uma cultura</li><li>Ela se forma quer você queira ou não</li><li>A pergunta é: vamos gerenciá-la?</li></ul>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--gold)"></div>
+        <div class="slide-num">Canal 1</div>
+        <h3>Comportamentos</h3>
+        <p>O que as pessoas fazem. Três categorias:</p>
+        <ul>
+          <li><strong>Interação</strong> — como se comunicam, com que qualidade</li>
+          <li><strong>Uso do tempo</strong> — onde colocam atenção</li>
+          <li><strong>Decisões</strong> — quais critérios prevalecem</li>
+        </ul>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">O que você tolera, você ensina.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--coral)"></div>
+        <div class="slide-num">Canal 2</div>
+        <h3>Símbolos</h3>
+        <p>Rituais, histórias, escolhas que comunicam o que é valorizado:</p>
+        <ul><li>Quem é promovido e por quê</li><li>Como a empresa reage ao erro</li><li>Quais histórias são contadas</li><li>Como tempo e espaço são alocados</li></ul>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Símbolos viram lendas. Lendas moldam comportamento.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--teal)"></div>
+        <div class="slide-num">Canal 3</div>
+        <h3>Sistemas</h3>
+        <p>Os mecanismos que controlam, planejam, avaliam e recompensam:</p>
+        <ul><li>Sistemas de RH e avaliação</li><li>Estrutura organizacional</li><li>Processos de planejamento</li><li>Políticas e comunicação</li></ul>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Sistemas legados ainda enviam mensagens antigas.</p>
+      </div>
+      <div class="slide-big-quote">
+        <blockquote>"A cultura de uma empresa se cristaliza não só pelo que ela faz, mas pelo que deixa de fazer em nome do que de fato acredita."</blockquote>
+        <cite>Carolyn Taylor · Walking the Talk</cite>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:#6c5ce7"></div>
+        <div class="slide-num">Como saber o que é valorizado</div>
+        <h3>Dois testes práticos</h3>
+        <ul>
+          <li>Veja como a empresa <strong>gasta tempo e recursos</strong></li>
+          <li>Observe o que prevalece quando os valores <strong>entram em conflito</strong></li>
+        </ul>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Valores reais aparecem nas escolhas difíceis, não nos discursos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8ffe8">✂️</div><span class="section-title">Materiais das atividades</span></div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Ficha de análise — dinâmica dos 3 canais</span><span class="activity-badge">1 por grupo · 20 min</span></div>
+      <div class="activity-body">
+        <p>Analise o canal atribuído ao seu grupo na liveSEO hoje.</p>
+        <div class="worksheet">
+          <div class="ws-title">Canal analisado pelo grupo:</div>
+          <input class="ws-field" placeholder="Comportamentos / Símbolos / Sistemas">
+          <div class="ws-title" style="margin-top:.8rem">Que mensagem esse canal está enviando hoje? (3–5 exemplos concretos)</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+          <div class="ws-title" style="margin-top:.8rem">O que esse canal está reforçando positivamente?</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Onde há ruído — o canal comunica algo diferente do que queremos?</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+        </div>
+        <div class="debate-q"><strong>Para a plenária</strong>Preparem 2 minutos: qual foi o exemplo mais revelador? Qual é a conclusão do grupo?</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff3e0">🎯</div><span class="section-title">Ficha de compromisso · Módulo 01</span></div>
+    <div class="commitment-area">
+      <div class="commit-card">
+        <div class="card-label">Cópia do participante · Módulo 01</div>
+        <h3>Observação de campo</h3>
+        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:1rem">Até o próximo encontro, observe 1 situação do dia a dia que revele um valor real da empresa.</p>
+        <input class="commit-field" placeholder="Meu nome">
+        <input class="commit-field" placeholder="Data do próximo encontro">
+        <input class="commit-field" placeholder="A situação que vou observar é...">
+        <textarea style="width:100%;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:4px;color:#fff;font-family:'IBM Plex Sans',sans-serif;font-size:12px;padding:.5rem;resize:none;outline:none;min-height:55px" placeholder="O que vou trazer para o próximo Círculo..."></textarea>
+        <div class="commit-date" style="margin-top:.6rem">📅 Próximo encontro: _________________</div>
+      </div>
+      <div class="rh-copy">
+        <h3>Cópia do RH · Módulo 01</h3>
+        <div class="rh-field-label">Nome do líder</div><div class="rh-line"></div>
+        <div class="rh-field-label">Compromisso assumido</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="rh-field-label">Observação RH (no próximo encontro)</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="obs">No início do módulo 2, reserve 10 min para retomada: "Quem quer compartilhar o que observou?" Use as respostas para conectar com o conteúdo do módulo seguinte.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 2 -->
+<div class="module-panel" id="mod-1">
+  <div class="mod-hero">
+    <div class="mod-num">Módulo 02 · Construção</div>
+    <h2>O líder como vetor cultural</h2>
+    <p class="hero-sub">O impacto do seu comportamento · Estudo de caso + reflexão individual</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Impacto duplo do líder</span>
+      <span class="hero-tag">Walk the talk</span>
+      <span class="hero-tag">O que você tolera, você ensina</span>
+    </div>
+    <div class="hero-info">
+      <span><strong>Duração:</strong> 2h</span>
+      <span><strong>Formato:</strong> Estudo de caso + reflexão individual</span>
+      <span><strong>Pré-requisito:</strong> Módulo 1</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8f0ff">🗂</div><span class="section-title">Roteiro do facilitador</span></div>
+    <div class="fac-block">
+      <h4>Retomada dos compromissos <span class="time-badge">10 min</span></h4>
+      <p>Abra o espaço para quem quiser compartilhar a observação de campo. Perguntas de aprofundamento: "Que canal estava ativado?" / "O que essa situação comunica sobre o que é valorizado?" / "Alguém mais observou algo parecido?"</p>
+      <div class="fac-tip">💡 Se ninguém fez: "Quando é difícil trazer exemplos, às vezes é porque a cultura opera tão naturalmente que fica invisível. Ou porque parece arriscado nomear."</div>
+    </div>
+    <div class="fac-block">
+      <h4>Estudo de caso: O caso de Renata <span class="time-badge">30 min</span></h4>
+      <p>Distribua o case. Leia em voz alta ou em dupla. O objetivo não é julgá-la — é identificar o mecanismo. Como um comportamento repetido, sem intenção, cria uma norma cultural.</p>
+      <div class="fac-tip">💡 Se alguém disser "mas ela foi bem-intencionada": "A cultura não mede intenção — mede impacto. O comportamento comunicou algo independentemente da intenção."</div>
+    </div>
+    <div class="fac-block">
+      <h4>Mini-exposição: impacto duplo <span class="time-badge">20 min</span></h4>
+      <ul>
+        <li>O comportamento do líder impacta diretamente a equipe E serve como modelo para toda a organização</li>
+        <li>Outros imitam o comportamento de quem está em posição de poder — não por obrigação, mas porque interpretam como sinal do que funciona aqui</li>
+        <li>A percepção é mais importante que a intenção</li>
+      </ul>
+      <div class="fac-script">Vocês têm um poder que talvez não percebam. Não é o poder de dar ordem — é o poder de modelo. Cada vez que vocês evitam uma conversa difícil, aprovam uma desculpa, ou ignoram um comportamento que vai contra o que pregam, alguém na equipe está aprendendo que aqui isso é aceitável. Sem nenhuma palavra.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Espelho individual <span class="time-badge">30 min</span></h4>
+      <p>Distribuir a ficha de espelho. Reflexão <strong>silenciosa e individual</strong>. Essa ficha não é compartilhada — é pessoal. O facilitador também preenche a sua.</p>
+      <div class="fac-alert">⚠️ Não force o compartilhamento. A segurança psicológica para esse nível de autoanálise precisa ser construída. O fechamento em roda pede o insight, não a ficha.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Fechamento em roda <span class="time-badge">15 min</span></h4>
+      <div class="fac-script">Se você pudesse mudar um comportamento seu que esteja enviando uma mensagem cultural que você não quer enviar — sem revelar qual é — como você descreveria a mensagem que quer mudar?</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff0e0">📊</div><span class="section-title">Conteúdo da mini-exposição</span></div>
+    <div class="slide-grid">
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--navy)"></div>
+        <div class="slide-num">O mecanismo central</div>
+        <h3>Impacto duplo do líder</h3>
+        <p>O comportamento de um líder sênior impacta:</p>
+        <ul>
+          <li><strong>Diretamente</strong> — a equipe próxima, que sente no dia a dia</li>
+          <li><strong>Como modelo</strong> — toda a organização, que observa e interpreta o que é permitido aqui</li>
+        </ul>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Outros imitam o comportamento de quem sobe. Não por obediência — por sobrevivência organizacional.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--gold)"></div>
+        <div class="slide-num">Tabela da Carolyn Taylor</div>
+        <h3>Comportamento → efeito cultural</h3>
+        <ul>
+          <li>Admitir erros → <em>abertura e aprendizado</em></li>
+          <li>Ouvir a base → <em>foco no cliente</em></li>
+          <li>Delegar e cobrar → <em>responsabilidade</em></li>
+          <li>Aceitar desculpas → <em>baixo comprometimento</em></li>
+          <li>Favoritismo → <em>politicagem</em></li>
+          <li>Matar o mensageiro → <em>encobrimento</em></li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--coral)"></div>
+        <div class="slide-num">Atenção</div>
+        <h3>Percepção ≠ intenção</h3>
+        <p>Um comportamento bem-intencionado pode ainda assim enviar a mensagem errada. A cultura é moldada pela <strong>percepção</strong> das pessoas, não pela intenção de quem age.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Por isso é essencial desenvolver a capacidade de ver como suas ações estão sendo interpretadas — não só como você quis que fossem.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--teal)"></div>
+        <div class="slide-num">A regra de ouro</div>
+        <h3>O que você tolera, você ensina</h3>
+        <p>Cada vez que um comportamento contrário aos valores declarados passa sem comentário, a cultura aprende que aquele comportamento é aceitável aqui.</p>
+        <ul><li>Não intervir também é um comportamento</li><li>Tolerar é uma decisão, mesmo que inconsciente</li><li>A omissão tem impacto cultural tão grande quanto a ação</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8ffe8">✂️</div><span class="section-title">Materiais das atividades</span></div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Case: O caso de Renata</span><span class="activity-badge">Em dupla · 20 min</span></div>
+      <div class="activity-body">
+        <div class="case-box">
+          <div class="case-title">Situação</div>
+          <p>Renata é coordenadora de conteúdo há 3 anos. É querida pela equipe e tem boa entrega técnica. Quando um membro da equipe chega com justificativa para não ter entregado algo a tempo, Renata quase sempre aceita. "Entendo, acontece, se vira para o próximo sprint." Ela odeia conflito e acredita que punir atrasos vai desmotivar a equipe.</p>
+          <p style="margin-top:.5rem">Após 18 meses, a área de Renata tem o maior índice de atrasos da empresa. Os pares reclamam que não conseguem planejar junto. Dois profissionais transferidos para outra área continuaram entregando atrasado — levando a nova gestora semanas para reverter o padrão.</p>
+        </div>
+        <div class="debate-q"><strong>Questão 1 — o mecanismo</strong>Que comportamento repetido de Renata criou essa norma? Em que canal esse efeito é mais visível?</div>
+        <div class="debate-q"><strong>Questão 2 — intenção vs impacto</strong>O que aconteceu entre a intenção de Renata e o impacto real? Como um líder poderia perceber isso antes que virasse norma?</div>
+        <div class="debate-q"><strong>Questão 3 — o que precisaria mudar</strong>Não sobre o comportamento — que crença ela precisaria revisar para agir diferente?</div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Ficha: espelho individual</span><span class="activity-badge">Individual · 30 min · não compartilhado</span></div>
+      <div class="activity-body">
+        <p>Reflita individualmente. Essa ficha é sua — não será compartilhada.</p>
+        <div class="worksheet">
+          <div class="ws-title">Comportamentos que comunico o que quero comunicar</div>
+          <textarea class="ws-area" placeholder="Liste 2–3 comportamentos que, quando praticados, enviam a mensagem cultural certa..."></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Comportamentos que pratico mas comunicam algo que não quero</div>
+          <textarea class="ws-area" placeholder="Pense em situações de pressão, quando a agenda aperta, quando o resultado está ameaçado..."></textarea>
+          <div class="ws-title" style="margin-top:.8rem">O comportamento que quero mudar — e a mensagem cultural que quero que mude junto</div>
+          <textarea class="ws-area" placeholder="Quando [situação], eu costumo [comportamento atual]. Isso comunica [mensagem indesejada]. Quero mudar para [novo comportamento] porque comunicará [mensagem desejada]."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff3e0">🎯</div><span class="section-title">Ficha de compromisso · Módulo 02</span></div>
+    <div class="commitment-area">
+      <div class="commit-card">
+        <div class="card-label">Cópia do participante · Módulo 02</div>
+        <h3>Meu comportamento para praticar</h3>
+        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:1rem">Escolha 1 comportamento que você quer fortalecer.</p>
+        <input class="commit-field" placeholder="Meu nome">
+        <input class="commit-field" placeholder="Quando [situação específica]...">
+        <input class="commit-field" placeholder="Vou [comportamento concreto]...">
+        <input class="commit-field" placeholder="Porque isso comunicará [mensagem cultural]...">
+        <div class="commit-date" style="margin-top:.6rem">📅 Próximo encontro: _________________</div>
+      </div>
+      <div class="rh-copy">
+        <h3>Cópia do RH · Módulo 02</h3>
+        <div class="rh-field-label">Nome do líder</div><div class="rh-line"></div>
+        <div class="rh-field-label">Comportamento (situação → ação)</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="rh-field-label">Mensagem cultural visada</div><div class="rh-line"></div>
+        <div class="rh-field-label">Observação RH</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="obs">Retomada no módulo 3: "Em dupla, compartilhe como foi praticar esse comportamento. O que facilitou? O que dificultou?" Provavelmente alguém voltou ao padrão — use isso para introduzir o SER→FAZER→TER.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 3 -->
+<div class="module-panel" id="mod-2">
+  <div class="mod-hero">
+    <div class="mod-num">Módulo 03 · Aprofundamento</div>
+    <h2>SER → FAZER → TER</h2>
+    <p class="hero-sub">Modelo mental e mudança real · Exposição conceitual + análise de cases</p>
+    <div class="hero-tags">
+      <span class="hero-tag">SER (modelo mental)</span>
+      <span class="hero-tag">FAZER (comportamento)</span>
+      <span class="hero-tag">TER (resultados)</span>
+      <span class="hero-tag">Crenças profundas</span>
+    </div>
+    <div class="hero-info">
+      <span><strong>Duração:</strong> 2h</span>
+      <span><strong>Formato:</strong> Exposição conceitual + análise de cases</span>
+      <span><strong>Pré-requisito:</strong> Módulo 2</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8f0ff">🗂</div><span class="section-title">Roteiro do facilitador</span></div>
+    <div class="fac-block">
+      <h4>Retomada dos compromissos <span class="time-badge">15 min</span></h4>
+      <p>Em dupla (trocar de dupla do mês anterior): como foi praticar o comportamento escolhido? O que descobriram tentando mudar?</p>
+      <div class="fac-script">No mês passado, cada um escolheu 1 comportamento para praticar. Antes de eu falar sobre o conteúdo de hoje: o que vocês descobriram sobre si mesmos tentando mudar esse comportamento?</div>
+      <div class="fac-tip">💡 Espere pelas respostas honestas. Se alguém disser que voltou ao padrão sob pressão — ótimo. "Isso é exatamente o que vamos entender hoje."</div>
+    </div>
+    <div class="fac-block">
+      <h4>Mini-exposição: SER → FAZER → TER <span class="time-badge">25 min</span></h4>
+      <p>Esse é o módulo mais conceitual. Vá devagar. Use os slides.</p>
+      <ul>
+        <li>O modelo: o que você TEM é resultado do que você FAZ; o que FAZ é expressão de quem você É</li>
+        <li>Mudar só o FAZER sem mudar o SER é maquiagem — dura semanas e volta ao padrão sob pressão</li>
+        <li>O nível SER tem 3 camadas: sentimentos (a energia), crenças e valores (a direção), nível de consciência (a capacidade de se observar)</li>
+        <li>Crença superficial vs crença profunda: temos crenças que afirmamos e crenças mais fundas que realmente governam quando há conflito</li>
+      </ul>
+      <div class="fac-script">Por que é tão difícil mudar comportamento? Porque comportamento não é o problema — é o sintoma. O que governa o comportamento é o modelo mental. Para mudar o que fazemos, precisamos mudar quem somos. E isso é um trabalho de dentro para fora.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Análise de cases em trio <span class="time-badge">35 min</span></h4>
+      <p>Cada trio recebe os dois cases e escolhe 1 para analisar com profundidade. Pergunta central: qual crença profunda pode estar por trás desse comportamento?</p>
+      <p>Após 20 min de análise, cada trio apresenta em 5 min.</p>
+    </div>
+    <div class="fac-block">
+      <h4>Auto-aplicação individual <span class="time-badge">20 min</span></h4>
+      <div class="fac-script">Pegue o comportamento que você escolheu mudar no mês passado. Agora a pergunta difícil: qual é a crença que está sustentando o comportamento atual? Não a razão que você daria para outra pessoa. A crença real.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff0e0">📊</div><span class="section-title">Conteúdo da mini-exposição</span></div>
+    <div class="slide-grid">
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--navy)"></div>
+        <div class="slide-num">O modelo central</div>
+        <h3>SER → FAZER → TER</h3>
+        <p>A empresa <strong>TEM</strong> a cultura que tem porque os líderes <strong>FAZEM</strong> o que fazem. E fazem o que fazem porque <strong>SÃO</strong> quem são — o nível do modelo mental.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Mudar só o FAZER sem mudar o SER: dura até a próxima situação de pressão.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--gold)"></div>
+        <div class="slide-num">O nível SER — 3 camadas</div>
+        <h3>O que governa o comportamento</h3>
+        <ul>
+          <li><strong>Sentimentos</strong> — a carga de energia. O motor.</li>
+          <li><strong>Crenças e valores</strong> — a direção da energia. O volante.</li>
+          <li><strong>Nível de consciência</strong> — a capacidade de se observar agindo.</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--coral)"></div>
+        <div class="slide-num">A distinção mais importante</div>
+        <h3>Crença superficial vs profunda</h3>
+        <p>Temos crenças que afirmamos conscientemente e crenças mais fundas que realmente governam quando há conflito.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Exemplo: "Confio na minha equipe" (superficial) vs "Só eu faço bem" (profunda) → resultado: nunca delega.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--teal)"></div>
+        <div class="slide-num">A cadeia da mudança</div>
+        <h3>Como a mudança real acontece</h3>
+        <ul>
+          <li>Mudar o modelo mental dos líderes</li>
+          <li>→ muda os comportamentos</li>
+          <li>→ muda as decisões e o que é tolerado</li>
+          <li>→ pessoas atribuem novos significados</li>
+          <li>→ novas mensagens culturais se espalham</li>
+          <li>→ novos patamares de desempenho</li>
+        </ul>
+      </div>
+      <div class="slide-big-quote">
+        <blockquote>"As pessoas fazem aquilo que são. Para algo mudar, elas precisam mudar primeiro — não o que fazem, mas quem são."</blockquote>
+        <cite>Carolyn Taylor · Walking the Talk</cite>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8ffe8">✂️</div><span class="section-title">Materiais das atividades</span></div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Case: Carlos — o que não delega</span><span class="activity-badge">Em trio · 20 min</span></div>
+      <div class="activity-body">
+        <div class="case-box">
+          <div class="case-title">Situação</div>
+          <p>Carlos é gerente de projetos há 2 anos. Em avaliações de clima, sua equipe aponta: "gosto de trabalhar com o Carlos" e "nunca me sinto realmente responsável por nada". Carlos diz que valoriza o desenvolvimento da equipe. Na prática, toda entrega relevante passa por ele, ele revisa e ajusta os trabalhos antes de enviar, e quando algo precisa de decisão rápida, decide sem consultar.</p>
+          <p style="margin-top:.5rem">Carlos tem sobrecarga crônica. Já pediu mais headcount duas vezes. Quando questiona a equipe sobre os problemas, eles dizem que "não sabem o que Carlos quer" — mesmo tendo recebido briefings.</p>
+        </div>
+        <div class="debate-q"><strong>Análise SER→FAZER→TER</strong>Qual é o TER atual? Qual é o FAZER que cria esse resultado? E mais fundo: qual crença no nível SER pode estar governando? Carlos afirma confiar na equipe — que crença profunda pode contradizer isso?</div>
+        <div class="debate-q"><strong>O que precisaria mudar no nível SER</strong>Não basta Carlos "aprender a delegar" (FAZER). O que precisaria mudar em como ele vê a si mesmo, sua equipe, e seu papel de líder?</div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Case: Fernanda — o feedback que nunca vem</span><span class="activity-badge">Em trio · 20 min</span></div>
+      <div class="activity-body">
+        <div class="case-box">
+          <div class="case-title">Situação</div>
+          <p>Fernanda lidera uma equipe de 7 pessoas. É reconhecida como uma gestora "leve" — o ambiente é agradável, poucas tensões explícitas. O problema: a equipe de Fernanda tem pouco desenvolvimento individual. As notas nas avaliações são quase sempre altas para todos, mesmo quando os resultados variam muito. Quando perguntada sobre um profissional com baixo desempenho, ela minimiza.</p>
+          <p style="margin-top:.5rem">Em coaching, Fernanda disse: "Sei que preciso dar feedback mais duro, mas toda vez que começo, me paralisa a ideia de prejudicar a relação. Prefiro ir pelo caminho mais gentil."</p>
+        </div>
+        <div class="debate-q"><strong>Análise SER→FAZER→TER</strong>Qual é o TER atual? Identifique o FAZER problemático. Qual crença superficial e qual crença profunda podem estar em jogo?</div>
+        <div class="debate-q"><strong>O que está sendo ensinado sem intenção</strong>Que mensagem cultural a equipe de Fernanda aprende? Como isso afeta quem tem alto desempenho? E quem tem baixo desempenho — que crença eles formam sobre o que é esperado?</div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Ficha: mapeando minha crença</span><span class="activity-badge">Individual · 10 min</span></div>
+      <div class="activity-body">
+        <div class="worksheet">
+          <div class="ws-title">O comportamento que quero mudar</div>
+          <input class="ws-field" placeholder="">
+          <div class="ws-title" style="margin-top:.8rem">O que eu afirmo acreditar (crença superficial)</div>
+          <input class="ws-field" placeholder="Eu acredito que...">
+          <div class="ws-title" style="margin-top:.8rem">O que meu comportamento real revela (possível crença profunda)</div>
+          <textarea class="ws-area" placeholder="Se eu me comporto dessa forma, posso estar acreditando, no fundo, que..."></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Uma crença alternativa que poderia mudar meu comportamento</div>
+          <textarea class="ws-area" placeholder="E se eu acreditasse que..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff3e0">🎯</div><span class="section-title">Ficha de compromisso · Módulo 03</span></div>
+    <div class="commitment-area">
+      <div class="commit-card">
+        <div class="card-label">Cópia do participante · Módulo 03</div>
+        <h3>Minha crença para questionar</h3>
+        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:1rem">Identifique uma crença que você quer questionar e formule uma alternativa.</p>
+        <input class="commit-field" placeholder="Meu nome">
+        <input class="commit-field" placeholder="Eu acredito que...">
+        <input class="commit-field" placeholder="Essa crença me leva a...">
+        <input class="commit-field" placeholder="Uma crença alternativa seria...">
+        <div class="commit-date" style="margin-top:.6rem">📅 Próximo encontro: _________________</div>
+      </div>
+      <div class="rh-copy">
+        <h3>Cópia do RH · Módulo 03</h3>
+        <div class="rh-field-label">Nome do líder</div><div class="rh-line"></div>
+        <div class="rh-field-label">Crença a questionar</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="rh-field-label">Crença alternativa formulada</div><div class="rh-line"></div>
+        <div class="rh-field-label">Observação RH</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="obs">Este módulo é o ponto de maior profundidade psicológica da trilha. Registre qualquer sinal de desconforto significativo para acompanhar individualmente se necessário.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 4 -->
+<div class="module-panel" id="mod-3">
+  <div class="mod-hero">
+    <div class="mod-num">Módulo 04 · Prática central</div>
+    <h2>Acima da linha</h2>
+    <p class="hero-sub">Responsabilidade e consciência · Dinâmica vivencial + exposição + prática</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Acima da linha</span>
+      <span class="hero-tag">Abaixo da linha</span>
+      <span class="hero-tag">Responsabilidade vs vitimização</span>
+      <span class="hero-tag">Nível de consciência</span>
+    </div>
+    <div class="hero-info">
+      <span><strong>Duração:</strong> 2h</span>
+      <span><strong>Formato:</strong> Dinâmica vivencial + exposição + prática de linguagem</span>
+      <span><strong>Pré-requisito:</strong> Módulo 3</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8f0ff">🗂</div><span class="section-title">Roteiro do facilitador</span></div>
+    <div class="fac-block">
+      <h4>Abertura vivencial + retomada <span class="time-badge">20 min</span></h4>
+      <p>Antes da retomada formal, distribua as 5 fichas de situação. Peça que cada um leia e escreva sua primeira reação espontânea. Depois, 5 min breves de retomada dos compromissos do mês.</p>
+      <div class="fac-tip">💡 Começar com as situações antes de explicar o conceito cria contexto vivencial que torna a teoria muito mais poderosa depois.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Mini-exposição: acima vs abaixo da linha <span class="time-badge">20 min</span></h4>
+      <ul>
+        <li>A linha separa dois modos de responder: abaixo (vitimizar, culpar, defender, evitar) vs acima (criar, aprender, assumir responsabilidade, agir)</li>
+        <li>Ficar abaixo não é fraqueza — é proteção. Tem uma função psicológica. O problema é quando vira padrão permanente</li>
+        <li>O nível de consciência é o que permite perceber quando você caiu e escolher subir</li>
+        <li>Liderar abaixo da linha é contagioso. Liderar acima também é.</li>
+      </ul>
+      <div class="fac-script">Todos nós caímos abaixo da linha. Não existe líder que só opera acima. A diferença não é nunca cair — é o quão rápido você percebe que caiu e escolhe subir. Esse segundo entre o estímulo e a resposta é onde mora a liderança.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Classificação das situações + debate <span class="time-badge">30 min</span></h4>
+      <p>Volte para as fichas. Com o conceito apresentado, cada um classifica sua própria reação: foi acima ou abaixo da linha? Debate: quais situações geraram mais divisão? Por quê?</p>
+      <div class="fac-tip">💡 Situações ambíguas são as mais ricas. Quando metade do grupo diz "acima" e metade diz "abaixo" para a mesma reação, você tem um debate de ouro sobre o que define a postura.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Prática de reescrita <span class="time-badge">20 min</span></h4>
+      <p>Em trio: transformar as frases "abaixo da linha" em versões "acima da linha". Depois o grupo todo debate: qual é a diferença real entre as duas versões?</p>
+    </div>
+    <div class="fac-block">
+      <h4>Reflexão final <span class="time-badge">10 min</span></h4>
+      <div class="fac-script">Onde você mais cai abaixo da linha no trabalho? E — mais difícil — o que você ganha ficando abaixo da linha nessa situação? Que proteção ela oferece? Porque enquanto você não souber o que ganha, será difícil escolher diferente.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff0e0">📊</div><span class="section-title">Conteúdo da mini-exposição</span></div>
+    <div class="slide-grid">
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--navy)"></div>
+        <div class="slide-num">A distinção central</div>
+        <h3>Acima vs abaixo da linha</h3>
+        <p><strong>Abaixo:</strong> culpar, defender, justificar, vitimizar, evitar, atacar, negar.</p>
+        <p style="margin-top:.4rem"><strong>Acima:</strong> criar, aprender, assumir responsabilidade, agir a partir do que posso fazer, buscar entender antes de julgar.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.4rem">A linha não é sobre gentileza ou dureza. É sobre onde você coloca o lócus de controle.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--teal)"></div>
+        <div class="slide-num">Por que caímos abaixo</div>
+        <h3>A função da postura defensiva</h3>
+        <ul>
+          <li>Proteger o ego e a autoimagem</li>
+          <li>Evitar responsabilidade por resultados incertos</li>
+          <li>Manter conexão com quem também está abaixo</li>
+          <li>Controlar o ambiente através da narrativa</li>
+        </ul>
+        <p style="font-size:12px;color:var(--muted);margin-top:.4rem">O problema não é ter essa proteção — é quando ela se torna o padrão automático.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--gold)"></div>
+        <div class="slide-num">O papel da consciência</div>
+        <h3>O segundo entre o estímulo e a resposta</h3>
+        <p>Uma pessoa consciente pode se observar no momento em que está caindo abaixo da linha. Essa fração de segundo é suficiente para escolher um comportamento diferente.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.4rem">Consciência não evita a queda. Ela encurta o tempo que você fica lá.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--coral)"></div>
+        <div class="slide-num">O contágio cultural</div>
+        <h3>Liderança é contagiosa nos dois sentidos</h3>
+        <p>Quando um líder opera cronicamente abaixo da linha, a equipe aprende que aqui culpamos, defendemos e evitamos. Quando opera acima, aprende que aqui criamos soluções e assumimos resultado.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8ffe8">✂️</div><span class="section-title">Materiais das atividades</span></div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">5 situações: acima ou abaixo da linha?</span><span class="activity-badge">Individual → grupo · 20 min</span></div>
+      <div class="activity-body">
+        <p>Leia cada situação e escreva qual seria sua primeira reação espontânea. Depois, após a exposição, classifique: acima ou abaixo?</p>
+        <div class="situation-grid">
+          <div class="sit-card">
+            <div class="sit-num" style="background:#e8f0ff;color:var(--navy)">01</div>
+            <p>Seu gestor cancela sua reunião de 1:1 pela terceira vez este mês sem reagendar.</p>
+            <div class="ws-title" style="margin-top:.5rem;font-size:11px">Minha primeira reação:</div>
+            <textarea class="ws-area" style="min-height:40px" placeholder=""></textarea>
+            <div class="sit-mark"><button onclick="markSit(this,'above')">↑ Acima</button><button onclick="markSit(this,'below')">↓ Abaixo</button></div>
+          </div>
+          <div class="sit-card">
+            <div class="sit-num" style="background:#e8f0ff;color:var(--navy)">02</div>
+            <p>Um projeto falhou porque a área de desenvolvimento não entregou o que prometeu.</p>
+            <div class="ws-title" style="margin-top:.5rem;font-size:11px">Minha primeira reação:</div>
+            <textarea class="ws-area" style="min-height:40px" placeholder=""></textarea>
+            <div class="sit-mark"><button onclick="markSit(this,'above')">↑ Acima</button><button onclick="markSit(this,'below')">↓ Abaixo</button></div>
+          </div>
+          <div class="sit-card">
+            <div class="sit-num" style="background:#e8f0ff;color:var(--navy)">03</div>
+            <p>Você não foi incluído numa decisão importante que afeta diretamente sua área.</p>
+            <div class="ws-title" style="margin-top:.5rem;font-size:11px">Minha primeira reação:</div>
+            <textarea class="ws-area" style="min-height:40px" placeholder=""></textarea>
+            <div class="sit-mark"><button onclick="markSit(this,'above')">↑ Acima</button><button onclick="markSit(this,'below')">↓ Abaixo</button></div>
+          </div>
+          <div class="sit-card">
+            <div class="sit-num" style="background:#e8f0ff;color:var(--navy)">04</div>
+            <p>Um membro da sua equipe cometeu o mesmo erro pela segunda vez, depois de uma conversa de alinhamento.</p>
+            <div class="ws-title" style="margin-top:.5rem;font-size:11px">Minha primeira reação:</div>
+            <textarea class="ws-area" style="min-height:40px" placeholder=""></textarea>
+            <div class="sit-mark"><button onclick="markSit(this,'above')">↑ Acima</button><button onclick="markSit(this,'below')">↓ Abaixo</button></div>
+          </div>
+          <div class="sit-card">
+            <div class="sit-num" style="background:#e8f0ff;color:var(--navy)">05</div>
+            <p>A empresa mudou uma política que afeta sua equipe sem consultar você. A equipe pergunta o que você acha.</p>
+            <div class="ws-title" style="margin-top:.5rem;font-size:11px">Minha primeira reação:</div>
+            <textarea class="ws-area" style="min-height:40px" placeholder=""></textarea>
+            <div class="sit-mark"><button onclick="markSit(this,'above')">↑ Acima</button><button onclick="markSit(this,'below')">↓ Abaixo</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Reescrita: transformando frases abaixo da linha</span><span class="activity-badge">Em trio · 20 min</span></div>
+      <div class="activity-body">
+        <p>Transforme cada frase em versão "acima da linha". Não precisa ser mais gentil — precisa partir de responsabilidade e criação ao invés de culpa.</p>
+        <div class="worksheet">
+          <div class="ws-title">1. "Não consegui entregar porque o cliente não aprovou o briefing a tempo."</div>
+          <input class="ws-field" placeholder="Versão acima da linha: ...">
+          <div class="ws-title" style="margin-top:.7rem">2. "O time não está engajado. Não sei o que fazer."</div>
+          <input class="ws-field" placeholder="Versão acima da linha: ...">
+          <div class="ws-title" style="margin-top:.7rem">3. "Essa área sempre foi assim. Já tentei mudar e não adiantou."</div>
+          <input class="ws-field" placeholder="Versão acima da linha: ...">
+          <div class="ws-title" style="margin-top:.7rem">4. "Fui avaliado mal porque meu gestor não me conhece direito."</div>
+          <input class="ws-field" placeholder="Versão acima da linha: ...">
+          <div class="ws-title" style="margin-top:.7rem">5. Escreva uma frase "abaixo da linha" que você já disse (ou pensou) e reescreva.</div>
+          <input class="ws-field" placeholder="Frase original: ...">
+          <input class="ws-field" placeholder="Versão acima da linha: ...">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff3e0">🎯</div><span class="section-title">Ficha de compromisso · Módulo 04</span></div>
+    <div class="commitment-area">
+      <div class="commit-card">
+        <div class="card-label">Cópia do participante · Módulo 04</div>
+        <h3>Meu exercício de consciência</h3>
+        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:1rem">Quando sentir o impulso de culpar ou defender, pare e pergunte: "O que eu posso fazer a partir daqui?"</p>
+        <input class="commit-field" placeholder="Meu nome">
+        <input class="commit-field" placeholder="A situação onde mais caio abaixo da linha é...">
+        <input class="commit-field" placeholder="O que ganho ficando abaixo (proteção, conforto)...">
+        <input class="commit-field" placeholder="A pergunta que vou me fazer nesse momento...">
+        <div class="commit-date" style="margin-top:.6rem">📅 Próximo encontro: _________________</div>
+      </div>
+      <div class="rh-copy">
+        <h3>Cópia do RH · Módulo 04</h3>
+        <div class="rh-field-label">Nome do líder</div><div class="rh-line"></div>
+        <div class="rh-field-label">Situação-gatilho identificada</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="rh-field-label">Pergunta de âncora escolhida</div><div class="rh-line"></div>
+        <div class="rh-field-label">Observação RH</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="obs">Retomada no módulo 5: "Quem quer compartilhar 1 momento desta semana em que percebeu que estava abaixo da linha — e o que fez a seguir?" Esse compartilhamento normaliza a vulnerabilidade e reforça a linguagem comum.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 5 -->
+<div class="module-panel" id="mod-4">
+  <div class="mod-hero">
+    <div class="mod-num">Módulo 05 · Aplicação</div>
+    <h2>Hierarquia de valores na prática</h2>
+    <p class="hero-sub">Decisões revelam o que valorizamos · Análise de dilemas + construção coletiva</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Hierarquia de valores</span>
+      <span class="hero-tag">Dilemas de valores</span>
+      <span class="hero-tag">Valores declarados vs reais</span>
+    </div>
+    <div class="hero-info">
+      <span><strong>Duração:</strong> 2h</span>
+      <span><strong>Formato:</strong> Análise de dilemas + construção coletiva</span>
+      <span><strong>Pré-requisito:</strong> Módulo 4</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8f0ff">🗂</div><span class="section-title">Roteiro do facilitador</span></div>
+    <div class="fac-block">
+      <h4>Retomada + provocação inicial <span class="time-badge">15 min</span></h4>
+      <div class="fac-script">Antes de começar, quero perguntar uma coisa simples: abra sua agenda da última semana. Olhe para ela. O que ela revela sobre o que você realmente valoriza? Não o que você diria em voz alta — o que os dados mostram.</div>
+      <p>2–3 pessoas respondem. Depois: "É exatamente sobre isso que vamos falar hoje."</p>
+    </div>
+    <div class="fac-block">
+      <h4>Mini-exposição: hierarquia de valores <span class="time-badge">20 min</span></h4>
+      <ul>
+        <li>Toda empresa tem valores declarados. Mas quando dois valores colidem, um prevalece. Essa ordem é a hierarquia real</li>
+        <li>O teste: veja como a empresa gasta tempo e dinheiro, e o que escolhe quando não pode ter tudo</li>
+        <li>O problema não é ter uma hierarquia diferente da declarada — é quando líderes declaram uma e as decisões revelam outra. Isso cria desconfiança.</li>
+      </ul>
+    </div>
+    <div class="fac-block">
+      <h4>Análise de dilemas em dupla <span class="time-badge">40 min</span></h4>
+      <p>Cada dupla recebe os 3 dilemas e escolhe 1 para analisar com profundidade. 20 min de análise, 20 min de apresentação e debate.</p>
+      <div class="fac-alert">⚠️ Não deixe virar debate sobre "qual é a resposta certa". O objetivo é visibilizar que decisões revelam hierarquias — não que existe uma hierarquia objetivamente correta.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Construção coletiva: a hierarquia real da liveSEO <span class="time-badge">25 min</span></h4>
+      <ul>
+        <li>"Quais são os 3 valores em que a liveSEO mais acredita?"</li>
+        <li>"Quando esses valores entram em conflito, qual tende a prevalecer?"</li>
+        <li>"Há algum valor que declaramos mas que cede sempre para outro?"</li>
+        <li>"O que a liveSEO não está disposta a fazer em nome do resultado financeiro?"</li>
+      </ul>
+      <div class="fac-tip">💡 O objetivo não é ter a resposta certa — é que o grupo perceba que tem opiniões diferentes sobre essa hierarquia. Isso por si só já é muito revelador.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff0e0">📊</div><span class="section-title">Conteúdo da mini-exposição</span></div>
+    <div class="slide-grid">
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--navy)"></div>
+        <div class="slide-num">O que é hierarquia de valores</div>
+        <h3>Quando os valores colidem</h3>
+        <p>Toda empresa tem valores declarados. Mas quando dois colidem — agilidade ou qualidade, resultado ou bem-estar — um prevalece. Essa ordem de prevalência é a hierarquia real.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.4rem">A hierarquia não é escrita em nenhum lugar. Ela está gravada nas decisões.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--gold)"></div>
+        <div class="slide-num">Dois testes práticos</div>
+        <h3>Como revelar a hierarquia real</h3>
+        <ul>
+          <li><strong>O teste do tempo:</strong> como você gasta atenção real? Para onde vai o tempo da liderança?</li>
+          <li><strong>O teste do não:</strong> o que a empresa não está disposta a fazer em nome do resultado? A resposta revela o topo da hierarquia real.</li>
+        </ul>
+        <p style="font-size:12px;color:var(--muted);margin-top:.4rem">Se não há nada que a empresa não faria em nome do resultado, o resultado é o único valor.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--coral)"></div>
+        <div class="slide-num">O problema real</div>
+        <h3>Inconsistência gera desconfiança</h3>
+        <p>O problema não é ter hierarquia diferente da lista publicada. O problema é quando líderes declaram uma hierarquia e as decisões revelam outra. Quando isso acontece consistentemente, as pessoas param de acreditar nos valores declarados.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--teal)"></div>
+        <div class="slide-num">Como usar isso</div>
+        <h3>Tornando dilemas gerenciáveis</h3>
+        <p>Quando a hierarquia é explícita, dilemas de valores se tornam discussões estruturadas:</p>
+        <ul>
+          <li>O que é mais importante aqui e agora?</li>
+          <li>Estamos honrando nossa hierarquia declarada?</li>
+          <li>Essa decisão é exceção ou está mudando a hierarquia?</li>
+        </ul>
+      </div>
+      <div class="slide-big-quote">
+        <blockquote>"O que a sua empresa não está disposta a fazer em nome do lucro? Essa resposta revelará pistas indicativas da hierarquia real dos valores da organização."</blockquote>
+        <cite>Carolyn Taylor · Walking the Talk</cite>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8ffe8">✂️</div><span class="section-title">Materiais das atividades — 3 dilemas</span></div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Dilema 1 — integridade vs resultado de curto prazo</span><span class="activity-badge">Em dupla · 20 min</span></div>
+      <div class="activity-body">
+        <div class="case-box">
+          <div class="case-title">Situação</div>
+          <p>Um cliente estratégico — responsável por 18% do faturamento — está em processo de renovação. Os KPIs da campanha não atingiram a meta acordada. A account manager sugere apresentar os resultados destacando indicadores secundários que foram bem, de forma que a não-entrega fique menos evidente. "Não é mentira — é ênfase estratégica. Se perdermos esse cliente, vamos ter que demitir alguém."</p>
+        </div>
+        <div class="debate-q"><strong>Valores em conflito</strong>Resultado financeiro e preservação de empregos vs integridade e transparência com o cliente. Como você decide? O que essa decisão revela sobre a hierarquia de valores?</div>
+        <div class="debate-q"><strong>Pensando na cultura</strong>Se esse tipo de decisão for tomada frequentemente, que mensagem cultural ela manda para a equipe? E para o cliente no longo prazo?</div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Dilema 2 — performance vs cultura</span><span class="activity-badge">Em dupla · 20 min</span></div>
+      <div class="activity-body">
+        <div class="case-box">
+          <div class="case-title">Situação</div>
+          <p>Rodrigo tem os melhores números da equipe consistentemente. Porém, outros membros relataram que ele faz comentários que menosprezam colegas ("isso é básico demais"), ignora tarefas de apoio ao time, e empurra projetos menos glamorosos para os outros. Já houve 2 conversas de alinhamento sem mudança significativa de postura.</p>
+        </div>
+        <div class="debate-q"><strong>Valores em conflito</strong>Desempenho individual e resultado de negócio vs ambiente saudável, colaboração e respeito. O que você faz? E qual é a mensagem cultural de cada opção?</div>
+        <div class="debate-q"><strong>A pergunta da hierarquia</strong>Se você mantiver Rodrigo sem consequências claras, o que a equipe aprende sobre o que é tolerado aqui? E se você tomar uma decisão mais firme?</div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Dilema 3 — eficiência vs estabilidade</span><span class="activity-badge">Em dupla · 20 min</span></div>
+      <div class="activity-body">
+        <div class="case-box">
+          <div class="case-title">Situação</div>
+          <p>Operações identificou um processo de entrega de relatórios ineficiente: gera retrabalho, poderia ser automatizado com 3 semanas de desenvolvimento. O problema: os clientes estão acostumados com o formato atual — a estética específica é o que torna o processo manual. A gestora da área quer mudar. O gestor comercial acha que "não se muda time que está ganhando" com a taxa de churn alta.</p>
+        </div>
+        <div class="debate-q"><strong>Valores em conflito</strong>Eficiência operacional e bem-estar da equipe vs estabilidade da experiência do cliente. Qual você prioriza? Por quê agora?</div>
+        <div class="debate-q"><strong>A dimensão cultural</strong>O que a decisão de "não mudar para não arriscar" comunica sobre como a empresa lida com mudança e inovação a médio prazo?</div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Ficha: analisando uma decisão recente</span><span class="activity-badge">Individual · 10 min</span></div>
+      <div class="activity-body">
+        <div class="worksheet">
+          <div class="ws-title">Uma decisão que tomei recentemente (pode ser pequena)</div>
+          <textarea class="ws-area" placeholder="Descreva a situação em 2–3 linhas..."></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Que valores estavam em jogo?</div>
+          <input class="ws-field" placeholder="Valor A: ..."><input class="ws-field" placeholder="Valor B: ...">
+          <div class="ws-title" style="margin-top:.8rem">Qual valor prevaleceu de fato na minha decisão?</div>
+          <input class="ws-field" placeholder="">
+          <div class="ws-title" style="margin-top:.8rem">Esse foi o valor que eu queria que prevalecesse?</div>
+          <input class="ws-field" placeholder="Sim / Não / Não tenho certeza — porque...">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff3e0">🎯</div><span class="section-title">Ficha de compromisso · Módulo 05</span></div>
+    <div class="commitment-area">
+      <div class="commit-card">
+        <div class="card-label">Cópia do participante · Módulo 05</div>
+        <h3>Minha análise de valores</h3>
+        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:1rem">Identifique uma decisão que precisará tomar em breve e analise os valores em jogo antes de decidir.</p>
+        <input class="commit-field" placeholder="Meu nome">
+        <input class="commit-field" placeholder="A decisão que tenho pela frente...">
+        <input class="commit-field" placeholder="Valores em conflito: A vs B">
+        <input class="commit-field" placeholder="Qual quero que prevaleça e por quê...">
+        <div class="commit-date" style="margin-top:.6rem">📅 Próximo encontro: _________________</div>
+      </div>
+      <div class="rh-copy">
+        <h3>Cópia do RH · Módulo 05</h3>
+        <div class="rh-field-label">Nome do líder</div><div class="rh-line"></div>
+        <div class="rh-field-label">Decisão e valores em jogo</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="rh-field-label">Valor declarado como prioridade</div><div class="rh-line"></div>
+        <div class="rh-field-label">Observação RH</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="obs">Preparação para o módulo 6: reúna todas as fichas de compromisso dos 5 módulos e prepare um "espelho de jornada" individual para cada líder — 1 folha com os compromissos assumidos e as observações do RH ao longo dos meses.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MÓDULO 6 -->
+<div class="module-panel" id="mod-5">
+  <div class="mod-hero">
+    <div class="mod-num">Módulo 06 · Fechamento e legado</div>
+    <h2>O plano de cultura que vou construir</h2>
+    <p class="hero-sub">Compromisso e legado · Retrospectiva + construção do plano + cerimônia</p>
+    <div class="hero-tags">
+      <span class="hero-tag">Plano pessoal de cultura</span>
+      <span class="hero-tag">3 canais como ferramentas</span>
+      <span class="hero-tag">Legado cultural do líder</span>
+      <span class="hero-tag">Revisão em 90 dias</span>
+    </div>
+    <div class="hero-info">
+      <span><strong>Duração:</strong> 2h30</span>
+      <span><strong>Formato:</strong> Retrospectiva + síntese + construção + cerimônia</span>
+      <span><strong>Pré-requisito:</strong> Módulos 1–5</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8f0ff">🗂</div><span class="section-title">Roteiro do facilitador</span></div>
+    <div class="fac-block">
+      <h4>Preparação especial para este módulo</h4>
+      <p>Antes deste encontro, o RH deve:</p>
+      <ul>
+        <li>Reunir todas as fichas de compromisso dos 5 módulos de cada líder</li>
+        <li>Preparar um "espelho de jornada" individual: 1 folha por pessoa com os compromissos assumidos e suas observações</li>
+        <li>Entregar para cada líder no início do módulo, junto com a ficha de retrospectiva</li>
+      </ul>
+      <div class="fac-tip">💡 Esse gesto — devolver a jornada documentada — tem impacto simbólico enorme. Mostra que o RH esteve presente e deu valor a cada compromisso.</div>
+    </div>
+    <div class="fac-block">
+      <h4>Retrospectiva individual <span class="time-badge">25 min</span></h4>
+      <p>Distribua o espelho de jornada e a ficha de retrospectiva. Música instrumental baixa, sem fala. Cada líder revê seus compromissos e responde as perguntas da ficha.</p>
+      <div class="fac-script">Vocês percorreram 5 módulos. Cada um trouxe um compromisso, tentou na prática, voltou, aprofundou. Agora quero que olhem para essa jornada como um todo. Não para avaliar se "foi bem ou mal" — mas para ver o que mudou. O que você percebe sobre si mesmo depois desses 5 meses que não via antes?</div>
+    </div>
+    <div class="fac-block">
+      <h4>Mini-exposição de fechamento <span class="time-badge">20 min</span></h4>
+      <ul>
+        <li>A mudança cultural leva de 3 a 5 anos. O que fizemos aqui foi construir o mapa e começar a caminhar</li>
+        <li>Massa crítica: ao atingir ~30% da liderança com mudança real, algo muda. O que antes era empurrar pedra morro acima começa a descer sozinho</li>
+        <li>O papel do RH: guardião do processo, não executor. Cria condições, acompanha, mantém a agenda cultural viva</li>
+        <li>A pergunta do legado: daqui a alguns anos, quando você sair dessa cadeira, que cultura você terá deixado?</li>
+      </ul>
+    </div>
+    <div class="fac-block">
+      <h4>Construção do plano pessoal de cultura <span class="time-badge">40 min</span></h4>
+      <p>Distribuir a ficha do plano. Individual e silencioso, 30 min. Usando os 3 canais:</p>
+      <ul>
+        <li><strong>1 comportamento</strong> que vai praticar consistentemente</li>
+        <li><strong>1 símbolo</strong> que vai criar, mudar ou fortalecer na sua área</li>
+        <li><strong>1 sistema ou ritual</strong> que vai revisar ou introduzir</li>
+      </ul>
+      <p>Cada item com prazo específico e critério observável.</p>
+    </div>
+    <div class="fac-block">
+      <h4>Roda de apresentação <span class="time-badge">30 min</span></h4>
+      <p>Cada líder apresenta seu plano em 3 minutos. Regra de ouro: 1 pergunta de apoio, não de crítica. Sugestões: "O que você vai precisar de mim para conseguir?" / "Como eu vou perceber que isso está acontecendo?" / "O que pode te tirar do caminho?"</p>
+    </div>
+    <div class="fac-block">
+      <h4>Cerimônia de compromisso <span class="time-badge">15 min</span></h4>
+      <p>Cada líder preenche o cartão de compromisso. Uma cópia com ele, outra com o RH.</p>
+      <div class="fac-script">Esse cartão vai ficar no meu arquivo. Em 90 dias, vou devolver para vocês e vamos ter uma conversa: o que mudou? O que foi mais difícil? O que surpreendeu? Não é avaliação — é continuidade. A jornada não termina aqui.</div>
+      <div class="fac-tip">💡 Encerre com algo pessoal. Compartilhe 1 coisa que você, como facilitadora, observou de mudança no grupo ao longo dos 6 meses. Isso fecha o ciclo com reconhecimento genuíno.</div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff0e0">📊</div><span class="section-title">Conteúdo da mini-exposição</span></div>
+    <div class="slide-grid">
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--navy)"></div>
+        <div class="slide-num">Perspectiva temporal</div>
+        <h3>A jornada leva 3 a 5 anos</h3>
+        <p>Seis meses é o começo — não o fim. Mudança cultural em escala exige:</p>
+        <ul>
+          <li>Ano 1: diagnóstico, mapa e mudança visível nos líderes</li>
+          <li>Ano 2: expansão para gestores, novos rituais, sistemas revisados</li>
+          <li>Ano 3: massa crítica, novos padrões como norma, aceleração</li>
+        </ul>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--gold)"></div>
+        <div class="slide-num">A massa crítica</div>
+        <h3>Quando a mudança se acelera</h3>
+        <p>Ao atingir ~30% da liderança com mudança real de comportamento, algo muda. O que antes era empurrar pedra morro acima começa a descer sozinho. A norma muda — e quem ainda não mudou fica visível.</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Vocês são essa massa crítica em formação.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--teal)"></div>
+        <div class="slide-num">O papel do RH</div>
+        <h3>Guardião, não executor</h3>
+        <p>O RH não é responsável pela cultura — os líderes são. O RH é o guardião do processo: cria condições, acompanha, nomeia o que está acontecendo, mantém a agenda cultural viva quando o negócio pressiona.</p>
+      </div>
+      <div class="slide-card">
+        <div class="slide-accent" style="background:var(--coral)"></div>
+        <div class="slide-num">A pergunta do legado</div>
+        <h3>Que cultura você vai deixar?</h3>
+        <p>Daqui a alguns anos, quando você sair dessa cadeira — por promoção, por decisão, por tempo — que cultura sua área terá? O que as pessoas que trabalharam com você vão carregar?</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:.5rem">Cultura é o que fica depois que você vai embora.</p>
+      </div>
+      <div class="slide-big-quote">
+        <blockquote>"No começo parece que estamos empurrando uma pedra morro acima. De repente, alcançamos o topo e a pedra começa a se mover muito depressa. Isso vai acontecer no segundo ou terceiro ano. Segurem-se."</blockquote>
+        <cite>Carolyn Taylor · Walking the Talk</cite>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#e8ffe8">✂️</div><span class="section-title">Materiais das atividades</span></div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Ficha de retrospectiva — 5 meses de jornada</span><span class="activity-badge">Individual · 20 min</span></div>
+      <div class="activity-body">
+        <div class="worksheet">
+          <div class="ws-title">Olhando para os 5 módulos — qual foi o insight que mais ficou?</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Qual mudança foi mais difícil? O que dificultou?</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Que comportamento ou postura você percebe em si mesmo hoje que não percebia antes?</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+          <div class="ws-title" style="margin-top:.8rem">O que mudou (mesmo que sutilmente) na sua equipe ao longo desses meses?</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="activity-card">
+      <div class="activity-header"><span class="activity-name">Meu plano pessoal de cultura — próximos 6 meses</span><span class="activity-badge">Individual · 30 min</span></div>
+      <div class="activity-body">
+        <p>Use os 3 canais como estrutura. Escolha 1 coisa por canal — concreta, com prazo e critério observável.</p>
+        <div class="worksheet">
+          <div class="ws-title">Canal 1 — Comportamento que vou praticar consistentemente</div>
+          <textarea class="ws-area" placeholder="Quando [situação], vou [comportamento concreto]. Comunicará [mensagem cultural]. Critério: [como saberei que está acontecendo]. Prazo: ___/___"></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Canal 2 — Símbolo que vou criar, mudar ou fortalecer</div>
+          <textarea class="ws-area" placeholder="Vou [criar/mudar/fortalecer] [ritual/história/decisão simbólica]. Comunicará [valor/mensagem]. Como: [ação concreta]. Prazo: ___/___"></textarea>
+          <div class="ws-title" style="margin-top:.8rem">Canal 3 — Sistema ou ritual que vou revisar ou introduzir</div>
+          <textarea class="ws-area" placeholder="Vou [revisar/introduzir] [processo/política/ritual]. Hoje comunica [mensagem]. Quero que passe a comunicar [nova mensagem]. Prazo: ___/___"></textarea>
+          <div class="ws-title" style="margin-top:.8rem">O que pode me tirar do caminho — e o que farei se isso acontecer</div>
+          <textarea class="ws-area" placeholder=""></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <div class="section">
+    <div class="section-header"><div class="section-icon" style="background:#fff3e0">🎯</div><span class="section-title">Cartão de compromisso de legado · Módulo 06</span></div>
+    <div class="commitment-area">
+      <div class="commit-card">
+        <div class="card-label">Cópia do participante · Módulo 06 · Compromisso de Legado</div>
+        <h3>A cultura que vou construir</h3>
+        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:1rem">Este cartão será revisitado em 90 dias.</p>
+        <input class="commit-field" placeholder="Meu nome">
+        <input class="commit-field" placeholder="O comportamento que vou praticar...">
+        <input class="commit-field" placeholder="O símbolo que vou criar ou mudar...">
+        <input class="commit-field" placeholder="O sistema ou ritual que vou revisar...">
+        <input class="commit-field" placeholder="Em 90 dias, minha área estará diferente porque...">
+        <div class="commit-date" style="margin-top:.6rem">📅 Revisão em 90 dias: _________________</div>
+      </div>
+      <div class="rh-copy">
+        <h3>Cópia do RH · Compromisso de Legado</h3>
+        <div class="rh-field-label">Nome do líder</div><div class="rh-line"></div>
+        <div class="rh-field-label">Comportamento comprometido</div><div class="rh-line"></div>
+        <div class="rh-field-label">Símbolo comprometido</div><div class="rh-line"></div>
+        <div class="rh-field-label">Sistema/ritual comprometido</div><div class="rh-line"></div>
+        <div class="rh-field-label">Data da revisão em 90 dias</div><div class="rh-line"></div>
+        <div class="rh-field-label">Observação na revisão de 90 dias</div><div class="rh-line"></div><div class="rh-line"></div>
+        <div class="obs">Agendar já neste encontro a reunião de revisão em 90 dias. Sugestão: 30 min por líder, em 1:1 com o RH. Perguntas: o que mudou? O que foi mais difícil? Qual próximo passo? O que o RH pode fazer para apoiar?</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<button class="print-btn" onclick="window.print()">🖨 Imprimir / Salvar PDF</button>
+
+<script>
+function showMod(i){
+  document.querySelectorAll('.module-panel').forEach((p,idx)=>p.classList.toggle('active',idx===i));
+  document.querySelectorAll('#nav button').forEach((b,idx)=>b.classList.toggle('active',idx===i));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function markSit(btn,type){
+  const mark=btn.closest('.sit-mark');
+  mark.querySelectorAll('button').forEach(b=>b.className='');
+  btn.classList.add(type);
+}
+</script>
+</body>
+</html>
